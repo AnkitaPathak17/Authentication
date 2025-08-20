@@ -1,0 +1,103 @@
+﻿<h2>Weather Forecast</h2>
+
+<table class=" table table-bordered">
+    <thead>
+        <tr>
+            <th>Data</th>
+             <th>Temperature (C)</th>
+            <th>Temperature (F)</th>
+            <th>Summary</th>
+        </tr>
+    </thead>
+
+    <tbody id="WeatherTable"></tbody>
+</table>
+
+<script>
+
+       FetchWeatherData();
+
+      function FetchWeatherData() {
+
+          //get token in jwttoken varaible
+         const jwtToken = localStorage.getItem('token');
+
+             fetch('https://localhost:7296/api/UserAuth/ProtectData', {
+             method: 'GET',
+             headers: {
+                  'Authorization': `Bearer ${jwtToken}`,
+                 'Content-Type': 'application/json'
+             }
+         })
+         //fetch promises if  ok or not
+         .then(response => {
+             if (!response.ok) {
+                 throw new Error('Network response was not ok');
+             }
+             return response.json();
+         })
+         .then(data => {
+             const table = document.getElementById('WeatherTable');
+             table.innerHTML = '';
+             data.forEach(forecast => {
+                 const row = `
+                     <tr>
+                         <td>${forecast.date}</td>
+                         <td>${forecast.temperatureC}</td>
+                         <td>${forecast.temperatureF}</td>
+                         <td>${forecast.summary}</td>
+                     </tr>
+                 `;
+                 table.innerHTML += row;
+             });
+         })
+
+     }
+    // Automatically fetch weather data on page load
+   // FetchWeatherData();
+
+   //   function FetchWeatherData() {
+
+   //       //get token in jwttoken varaible
+   //      const jwtToken = localStorage.getItem('token');
+
+   //        fetch('https://localhost:7296/api/weatherforecast', {
+   //          method: 'GET',
+   //          headers: {
+   //               'Authorization': `Bearer ${jwtToken}`,
+   //              'Content-Type': 'application/json'
+   //          }
+   //      })
+   //      //fetch promises if  ok or not
+   //      .then(response => {
+   //          if (!response.ok) {
+   //              throw new Error('Network response was not ok');
+   //          }
+   //          return response.json();
+   //      })
+   //      .then(data => {
+   //          const table = document.getElementById('WeatherTable');
+   //          table.innerHTML = '';
+   //          data.forEach(forecast => {
+   //              const row = `
+   //                  <tr>
+   //                      <td>${forecast.date}</td>
+   //                      <td>${forecast.temperatureC}</td>
+   //                      <td>${forecast.temperatureF}</td>
+   //                      <td>${forecast.summary}</td>
+   //                  </tr>
+   //              `;
+   //              table.innerHTML += row;
+   //          });
+   //      })
+        
+   //  }
+</script>
+
+             
+
+
+
+
+
+       

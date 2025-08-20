@@ -1,0 +1,96 @@
+﻿
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<!DOCTYPE html>
+
+
+    <div class="container mt-5">
+  <div class="row justify-content-center">
+      <div class="col-md-6">
+          <div class="card">
+              <div class="card-header text-center">
+                  <h3>Register</h3>
+
+              </div>
+              <div class=" card-body">
+
+                  <form id="registerForm">
+                      <div class="mb-3">
+                                <label for="name" class="form-label">Full Name:</label><br>
+                                <input type="text" class="form-control" id="name" name="name" required><br>
+                                    
+                      </div>
+
+                       <div class="mb-3">
+                                <label for="Email" class="form-label">Email:</label><br>
+                                <input type="email" class="form-control" id="email" name="email" required><br>
+
+                      </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password:</label><br>
+                                <input type="password" class="form-control" id="password" name="password" required><br>
+
+                            </div>
+
+                     <div class="mb-3">
+                                
+                                <button type="submit" class="btn btn-primary w-100">Register</button>
+
+
+                      </div>      
+                      </form>
+                      <div id="statusMessage" class="text-center"> </div>
+
+
+              </div>
+          </div>
+      </div>
+  </div>
+ </div>
+
+ <script>
+    const registerForm = document.getElementById('registerForm');
+    const StatusMessage = document.getElementById('statusMessage');
+
+    //Handle register form submission
+
+    registerForm.addEventListener('submit',async (e) =>{
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        // Call Api and store in response
+        const response = await fetch('https://localhost:7296/api/UserAuth/Register',{
+            method:'POST',
+            headers:{
+                'content-Type' : 'application/json',
+            },
+
+            //obj convert in json formate
+            body:JSON.stringify({name,email,password})
+        });
+
+        if(response.ok)
+        {
+            StatusMessage.innerHTML='<div class="alert-Success"> Registration Successful!</div>';
+        }
+        else
+        {
+            StatusMessage.innerHTML='<div class="alert-danger"> Registration faild!.</div>';
+        }
+
+
+
+    });
+
+ </script>
+   
+   
+        
+
+        

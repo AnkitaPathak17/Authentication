@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthApi", "AuthApi\AuthApi.csproj", "{46A74D34-D7B5-4922-975C-8C2CF23B5A38}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthUI", "AuthUI\AuthUI.csproj", "{EA820DAA-BA64-4349-8D1E-663DBBAB8445}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{46A74D34-D7B5-4922-975C-8C2CF23B5A38}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46A74D34-D7B5-4922-975C-8C2CF23B5A38}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46A74D34-D7B5-4922-975C-8C2CF23B5A38}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46A74D34-D7B5-4922-975C-8C2CF23B5A38}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EA820DAA-BA64-4349-8D1E-663DBBAB8445}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EA820DAA-BA64-4349-8D1E-663DBBAB8445}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EA820DAA-BA64-4349-8D1E-663DBBAB8445}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EA820DAA-BA64-4349-8D1E-663DBBAB8445}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7F0546A5-844E-4B1E-9660-09D6F7544F82}
+	EndGlobalSection
+EndGlobal
